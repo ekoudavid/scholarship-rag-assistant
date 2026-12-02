@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget Test Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font:16px/1.6 Geist,system-ui,sans-serif;color:#000;background:#fff}
+header{background:#1e3a5f;color:#fff;padding:20px 5vw}
+main{padding:32px 5vw;max-width:760px}
+h1{color:#1e3a5f;margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.btn{display:inline-block;background:#f4a63a;color:#000;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none}
+.box{background:#eef2f7;border-radius:10px;padding:16px 20px;margin:24px 0}
+code{background:#fff;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><strong>Widget test page</strong> &middot; demo</header>
+<main>
+  <h1>Kesho Scholars 2027</h1>
+  <p>A sample programme page (fictional) showing how the chat bubble sits on a real website. Click the yellow bubble in the bottom-right corner to start.</p>
+  <p><a class="btn" href="#">Apply now</a></p>
+  <div class="box">
+    <strong>Try this:</strong>
+    <ul>
+      <li>Ask "Is there an application fee?" or "What do I need to apply?"</li>
+      <li>Ask something the FAQ does not cover, like the interview date: it should refer you to email.</li>
+      <li>Ask in French or Kiswahili: it should reply in the same language.</li>
+    </ul>
+    Server status: <code id="st">checking…</code>
+  </div>
+</main>
+<script src="widget.js" defer></script>
+<script>
+fetch('/health').then(r=>r.json()).then(j=>{document.getElementById('st').textContent=j.mock_mode?'running in MOCK mode (no AI key)':'connected to '+j.model+' · '+j.chunks+' knowledge chunks'}).catch(()=>{document.getElementById('st').textContent='backend not reachable'});
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.env
+.embeddings_cache.json
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
